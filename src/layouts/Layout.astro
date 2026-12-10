@@ -1,0 +1,34 @@
+---
+import "../styles/global.css";
+import { BUSINESS } from "../data/business";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${BUSINESS.name} — Heavy Equipment, Aerial Manlifts & Trucks Philippines`,
+  description = "Direct supplier of Sinotruk HOWO GK25 23m Aerial Manlift & 5T Boom Trucks, XCMG XE200GA Hydraulic Excavators, SHACMAN X3000 Dump Trucks, and Wheel Loaders. Nationwide delivery across Luzon, Visayas & Mindanao.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="bg-white text-neutral-900 antialiased selection:bg-brand-yellow selection:text-black">
+    <slot />
+  </body>
+</html>

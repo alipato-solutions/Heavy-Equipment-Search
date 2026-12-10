@@ -1,0 +1,274 @@
+---
+import { BUSINESS } from "../data/business";
+import { EQUIPMENT_UNITS } from "../data/equipment";
+
+const heroUnits = EQUIPMENT_UNITS.filter((u) => u.featuredInHero);
+---
+
+<section id="top" class="relative bg-white overflow-hidden pt-8 pb-14 lg:pt-12 lg:pb-16">
+  <!-- Subtle HallAuto-inspired architectural/map contour watermark in background -->
+  <svg
+    class="pointer-events-none absolute right-0 top-0 h-full w-full lg:w-[68%] opacity-[0.07] text-neutral-900"
+    viewBox="0 0 800 520"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M460 40 C510 55, 535 100, 520 155 C508 195, 560 220, 595 255 C625 285, 660 270, 685 305 C715 348, 695 405, 650 435 C605 465, 550 445, 515 470 M280 95 C325 80, 385 110, 410 165 C430 210, 395 265, 445 310 C495 355, 470 420, 415 450 M150 220 C210 205, 265 245, 285 305 C305 365, 260 435, 320 475"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-dasharray="6 6"
+    />
+    <path
+      d="M540 70 C590 85, 610 135, 600 185 C592 225, 640 245, 675 280 C710 315, 745 310, 760 355 C775 405, 735 455, 685 480"
+      stroke="currentColor"
+      stroke-width="1.5"
+    />
+    <circle cx="520" cy="155" r="5" fill="currentColor" />
+    <circle cx="595" cy="255" r="5" fill="currentColor" />
+    <circle cx="650" cy="435" r="5" fill="currentColor" />
+    <!-- Subtle Blueprint Grid Lines -->
+    <line x1="0" y1="130" x2="800" y2="130" stroke="currentColor" stroke-width="0.6" />
+    <line x1="0" y1="260" x2="800" y2="260" stroke="currentColor" stroke-width="0.6" />
+    <line x1="0" y1="390" x2="800" y2="390" stroke="currentColor" stroke-width="0.6" />
+    <line x1="200" y1="0" x2="200" y2="520" stroke="currentColor" stroke-width="0.6" />
+    <line x1="400" y1="0" x2="400" y2="520" stroke="currentColor" stroke-width="0.6" />
+    <line x1="600" y1="0" x2="600" y2="520" stroke="currentColor" stroke-width="0.6" />
+  </svg>
+
+  <div class="relative max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+      <!-- LEFT COLUMN: Vozim Bold Stacked Headline + Quick Callback Form + HallAuto Highlight Block -->
+      <div class="lg:col-span-5 z-10">
+        <!-- HallAuto-style crisp black & yellow highlight ribbon -->
+        <div class="inline-flex items-center gap-2 mb-4">
+          <span class="bg-[#1A1A1A] text-brand-yellow font-display font-extrabold text-[11px] uppercase tracking-widest px-2.5 py-1">
+            DIRECT SUPPLIER
+          </span>
+          <span class="text-xs font-semibold text-neutral-600 uppercase tracking-wider">
+            Brand New &amp; Ready Stock
+          </span>
+        </div>
+
+        <h1 class="font-display font-black text-[34px] sm:text-[44px] xl:text-[48px] leading-[1.05] tracking-tight text-neutral-950 uppercase">
+          HEAVY <span class="text-brand-yellow">EQUIPMENT</span>
+          <br />
+          AERIAL MANLIFTS
+          <br />
+          &amp; DUMP TRUCKS
+        </h1>
+
+        <p class="mt-4 text-sm sm:text-[15px] text-neutral-600 leading-relaxed max-w-md">
+          Direct sales of <strong class="text-neutral-900">Sinotruk HOWO GK25 23m Manlifts</strong>,{" "}
+          <strong class="text-neutral-900">XCMG Excavators</strong>, and{" "}
+          <strong class="text-neutral-900">SHACMAN Dump Trucks</strong> — ready for nationwide dispatch across Luzon, Visayas &amp; Mindanao.
+        </p>
+
+        <!-- Vozim-Style Quick Callback Form right inside the Hero -->
+        <form id="hero-quote-form" class="mt-7 max-w-md">
+          <label for="hero-phone" class="block text-xs font-semibold text-neutral-700 mb-2">
+            Your mobile / WhatsApp number for fast quotation:
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="hero-phone"
+              type="tel"
+              required
+              placeholder="+63 9XX XXX XXXX"
+              class="flex-1 h-12 px-4 rounded-lg border border-neutral-300 bg-white text-sm font-medium text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-brand-yellow focus:ring-2 focus:ring-brand-yellow/30 transition"
+            />
+            <button
+              type="submit"
+              class="h-12 px-7 rounded-lg bg-brand-yellow hover:bg-brand-yellow-bright active:scale-[0.99] text-neutral-950 font-display font-extrabold text-xs uppercase tracking-wider shadow-sm transition cursor-pointer shrink-0"
+            >
+              Get Quote
+            </button>
+          </div>
+          <p id="hero-quote-feedback" class="hidden mt-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2">
+          </p>
+        </form>
+
+        <!-- Vozim-Style Dark Highlight Badge Strip -->
+        <div class="mt-6 flex flex-wrap items-center gap-4 pt-2">
+          <div class="flex items-center gap-3">
+            <div class="text-xs leading-tight text-neutral-600">
+              <div class="font-bold text-neutral-900">Nationwide Dispatch</div>
+              <div class="text-[11px] text-neutral-500">RORO &amp; Direct Delivery</div>
+            </div>
+            <div class="bg-[#1F1F1F] text-brand-yellow font-display font-black text-sm px-3.5 py-2 rounded-lg tracking-wide shadow-sm">
+              LUZON • VIS • MIN
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Dramatic Studio Cutout Vehicle Carousel + Vozim Dark Stat Card + HallAuto Dots -->
+      <div class="lg:col-span-7 relative">
+        <div class="relative min-h-[340px] sm:min-h-[420px] flex items-center justify-center">
+          <!-- Massive Faint Editorial Stat Watermark (HallAuto homage) -->
+          <div
+            aria-hidden="true"
+            class="hidden sm:block pointer-events-none select-none absolute -top-4 left-2 font-display font-black text-[110px] xl:text-[138px] leading-none text-neutral-900/[0.06] tracking-tighter"
+          >
+            500+
+          </div>
+
+          <!-- Vozim Signature Dark Rounded Floating Stat Card behind top-right of vehicle -->
+          <div
+            id="hero-stat-card"
+            class="hidden sm:flex flex-col items-center justify-center text-center absolute top-2 right-2 lg:right-4 w-[178px] h-[205px] rounded-[24px] bg-[#1F1F1F] text-white p-5 shadow-2xl z-0"
+          >
+            <span id="hero-stat-eyebrow" class="text-[11px] font-bold uppercase tracking-[0.18em] text-neutral-400">
+              {heroUnits[0].heroStat?.eyebrow}
+            </span>
+            <div class="mt-1 flex items-baseline justify-center gap-1">
+              <span id="hero-stat-value" class="font-display font-black text-[44px] leading-none text-white">
+                {heroUnits[0].heroStat?.value}
+              </span>
+              <span id="hero-stat-unit" class="font-display font-bold text-lg text-brand-yellow uppercase">
+                {heroUnits[0].heroStat?.unit}
+              </span>
+            </div>
+            <p id="hero-stat-caption" class="mt-2 text-[11px] font-semibold uppercase tracking-wider text-neutral-300 leading-snug">
+              {heroUnits[0].heroStat?.caption}
+            </p>
+            <div class="mt-3 w-7 h-7 rounded-full border border-brand-yellow/50 flex items-center justify-center text-brand-yellow">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Carousel Slides -->
+          <div class="relative z-10 w-full max-w-[660px] pr-0 sm:pr-24 pt-6 sm:pt-10">
+            {heroUnits.map((unit, idx) => (
+              <div
+                class={`hero-slide transition-all duration-500 ${idx === 0 ? "block opacity-100" : "hidden opacity-0"}`}
+                data-slide-index={idx}
+                data-unit-id={unit.id}
+                data-eyebrow={unit.heroStat?.eyebrow}
+                data-value={unit.heroStat?.value}
+                data-unit={unit.heroStat?.unit}
+                data-caption={unit.heroStat?.caption}
+              >
+                <img
+                  src={unit.studioImage}
+                  alt={unit.name}
+                  class="w-full h-[260px] sm:h-[345px] object-contain drop-shadow-[0_18px_20px_rgba(0,0,0,0.18)]"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                />
+                <!-- Bottom Unit Quick Bar -->
+                <div class="mt-2 flex flex-wrap items-center justify-between gap-3 bg-neutral-50 border border-neutral-200/80 rounded-xl px-4 py-2.5">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-yellow-dark">
+                      Featured Unit {idx + 1} / {heroUnits.length}
+                    </span>
+                    <div class="font-display font-extrabold text-sm text-neutral-950 uppercase">
+                      {unit.name}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    data-open-unit={unit.id}
+                    class="text-xs font-extrabold uppercase tracking-wider text-neutral-950 bg-brand-yellow hover:bg-brand-yellow-bright px-3.5 py-2 rounded-lg transition cursor-pointer"
+                  >
+                    Full Specs →
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- HallAuto-style Dot Indicator Controls -->
+        <div class="mt-4 flex items-center justify-center sm:justify-end sm:pr-6 gap-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mr-1">
+            Switch Machine:
+          </span>
+          {heroUnits.map((unit, idx) => (
+            <button
+              type="button"
+              class={`hero-dot w-3 h-3 rounded-full transition-all cursor-pointer ${
+                idx === 0 ? "bg-brand-yellow scale-125 ring-2 ring-brand-yellow/30" : "bg-neutral-900/80 hover:bg-neutral-600"
+              }`}
+              data-dot-index={idx}
+              aria-label={`Show ${unit.shortTitle}`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ whatsappNumber: BUSINESS.whatsappNumber }}>
+  // Hero Carousel Switcher
+  const slides = Array.from(document.querySelectorAll(".hero-slide"));
+  const dots = Array.from(document.querySelectorAll(".hero-dot"));
+  const statEyebrow = document.getElementById("hero-stat-eyebrow");
+  const statValue = document.getElementById("hero-stat-value");
+  const statUnit = document.getElementById("hero-stat-unit");
+  const statCaption = document.getElementById("hero-stat-caption");
+
+  let activeIndex = 0;
+  let autoTimer;
+
+  function showSlide(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      if (i === activeIndex) {
+        slide.classList.remove("hidden", "opacity-0");
+        slide.classList.add("block", "opacity-100");
+        if (statEyebrow) statEyebrow.textContent = slide.dataset.eyebrow || "";
+        if (statValue) statValue.textContent = slide.dataset.value || "";
+        if (statUnit) statUnit.textContent = slide.dataset.unit || "";
+        if (statCaption) statCaption.textContent = slide.dataset.caption || "";
+      } else {
+        slide.classList.add("hidden", "opacity-0");
+        slide.classList.remove("block", "opacity-100");
+      }
+    });
+
+    dots.forEach((dot, i) => {
+      if (i === activeIndex) {
+        dot.classList.add("bg-brand-yellow", "scale-125", "ring-2", "ring-brand-yellow/30");
+        dot.classList.remove("bg-neutral-900/80");
+      } else {
+        dot.classList.remove("bg-brand-yellow", "scale-125", "ring-2", "ring-brand-yellow/30");
+        dot.classList.add("bg-neutral-900/80");
+      }
+    });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const idx = Number(dot.dataset.dotIndex || 0);
+      showSlide(idx);
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => showSlide(activeIndex + 1), 6500);
+    });
+  });
+
+  if (slides.length > 1) {
+    autoTimer = setInterval(() => showSlide(activeIndex + 1), 6500);
+  }
+
+  // Hero Quick Quote Form
+  const heroForm = document.getElementById("hero-quote-form");
+  const heroPhone = document.getElementById("hero-phone");
+  const heroFeedback = document.getElementById("hero-quote-feedback");
+
+  if (heroForm && heroPhone && heroFeedback) {
+    heroForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const phone = heroPhone.value.trim();
+      if (!phone) return;
+      const msg = encodeURIComponent(
+        `Hi Heavy Equipment Search, please send a quotation and current availability. My contact number is ${phone}.`
+      );
+      heroFeedback.innerHTML = `Callback request ready for <strong>${phone}</strong>. <a href="https://wa.me/${whatsappNumber}?text=${msg}" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-neutral-950 ml-1">Send directly via WhatsApp →</a>`;
+      heroFeedback.classList.remove("hidden");
+      heroPhone.value = "";
+    });
+  }
+</script>

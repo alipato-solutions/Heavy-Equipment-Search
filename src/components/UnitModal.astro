@@ -1,0 +1,237 @@
+---
+import { BUSINESS } from "../data/business";
+import { EQUIPMENT_UNITS } from "../data/equipment";
+---
+
+<!-- INTERACTIVE UNIT SPEC SHEET & INSTANT INQUIRY MODAL -->
+<div
+  id="unit-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-unit-title"
+>
+  <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col">
+    <!-- Top Dark Header -->
+    <div class="bg-[#1A1A1A] text-white px-5 sm:px-7 py-4 flex items-center justify-between gap-4 shrink-0">
+      <div>
+        <div class="flex items-center gap-2">
+          <span id="modal-brand" class="bg-brand-yellow text-neutral-950 font-display font-black text-[10px] uppercase tracking-widest px-2 py-0.5 rounded">
+            BRAND
+          </span>
+          <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider text-neutral-300">
+            SPEC
+          </span>
+        </div>
+        <h3 id="modal-unit-title" class="mt-1 font-display font-black text-lg sm:text-xl uppercase tracking-tight">
+          Equipment Model
+        </h3>
+      </div>
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Close specifications modal"
+        class="w-9 h-9 rounded-lg bg-white/10 hover:bg-brand-yellow hover:text-neutral-950 text-white flex items-center justify-center transition cursor-pointer shrink-0 font-bold text-lg"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div class="overflow-y-auto p-5 sm:p-7">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Image Viewer (Studio / Jobsite Switcher) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl border border-neutral-200 bg-white overflow-hidden">
+            <div id="modal-image-wrap" class="aspect-[4/3] flex items-center justify-center p-3 bg-white">
+              <img
+                id="modal-img"
+                src=""
+                alt=""
+                class="w-full h-full object-contain studio-cutout"
+              />
+            </div>
+            <div class="grid grid-cols-2 border-t border-neutral-200 bg-neutral-50">
+              <button
+                id="modal-view-studio"
+                type="button"
+                class="py-2.5 text-[11px] font-extrabold uppercase tracking-wider bg-[#1A1A1A] text-brand-yellow cursor-pointer transition"
+              >
+                Studio View
+              </button>
+              <button
+                id="modal-view-jobsite"
+                type="button"
+                class="py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 cursor-pointer transition"
+              >
+                Jobsite Action
+              </button>
+            </div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="mt-4 rounded-xl bg-neutral-50 border border-neutral-200 p-4">
+            <h4 class="font-display font-extrabold text-xs uppercase tracking-wider text-neutral-900 mb-2.5">
+              Key Highlights
+            </h4>
+            <ul id="modal-highlights" class="space-y-2 text-xs text-neutral-600"></ul>
+          </div>
+        </div>
+
+        <!-- Right: Technical Specification Table + CTAs -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <p id="modal-tagline" class="text-sm text-neutral-600 leading-relaxed mb-4"></p>
+
+            <h4 class="font-display font-extrabold text-xs uppercase tracking-wider text-neutral-950 mb-2.5">
+              Technical Specifications
+            </h4>
+            <div class="border border-neutral-200 rounded-xl overflow-hidden">
+              <table class="w-full text-xs">
+                <tbody id="modal-specs-body" class="divide-y divide-neutral-200"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Instant Inquiry Actions -->
+          <div class="mt-6 pt-4 border-t border-neutral-200 flex flex-col sm:flex-row gap-2.5">
+            <a
+              id="modal-wa-link"
+              href={BUSINESS.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-yellow-bright text-neutral-950 font-display font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-lg transition shadow-xs"
+            >
+              Request Quote on WhatsApp →
+            </a>
+            <a
+              href={BUSINESS.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-[#1A1A1A] hover:bg-neutral-800 text-white font-display font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-lg transition"
+            >
+              FB Messenger
+            </a>
+            <a
+              href={`tel:${BUSINESS.phoneRaw}`}
+              class="inline-flex items-center justify-center gap-2 border border-neutral-300 hover:border-neutral-900 text-neutral-900 font-display font-extrabold text-xs uppercase tracking-wider py-3.5 px-4 rounded-lg transition"
+            >
+              Call Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ units: EQUIPMENT_UNITS, whatsappNumber: BUSINESS.whatsappNumber }}>
+  const modal = document.getElementById("unit-modal");
+  const closeBtn = document.getElementById("modal-close-btn");
+  const titleEl = document.getElementById("modal-unit-title");
+  const brandEl = document.getElementById("modal-brand");
+  const badgeEl = document.getElementById("modal-badge");
+  const taglineEl = document.getElementById("modal-tagline");
+  const imgEl = document.getElementById("modal-img");
+  const imgWrap = document.getElementById("modal-image-wrap");
+  const specsBody = document.getElementById("modal-specs-body");
+  const highlightsEl = document.getElementById("modal-highlights");
+  const waLink = document.getElementById("modal-wa-link");
+  const btnStudio = document.getElementById("modal-view-studio");
+  const btnJobsite = document.getElementById("modal-view-jobsite");
+
+  let activeUnit = null;
+
+  function setImageMode(mode) {
+    if (!activeUnit || !imgEl || !imgWrap || !btnStudio || !btnJobsite) return;
+    if (mode === "studio") {
+      imgEl.src = activeUnit.studioImage;
+      imgEl.className = "w-full h-full object-contain";
+      imgWrap.className = "aspect-[4/3] flex items-center justify-center p-3 bg-white";
+      btnStudio.className = "py-2.5 text-[11px] font-extrabold uppercase tracking-wider bg-[#1A1A1A] text-brand-yellow cursor-pointer transition";
+      btnJobsite.className = "py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 cursor-pointer transition";
+    } else {
+      imgEl.src = activeUnit.jobsiteImage;
+      imgEl.className = "w-full h-full object-cover";
+      imgWrap.className = "aspect-[4/3] flex items-center justify-center p-0 bg-neutral-900";
+      btnJobsite.className = "py-2.5 text-[11px] font-extrabold uppercase tracking-wider bg-[#1A1A1A] text-brand-yellow cursor-pointer transition";
+      btnStudio.className = "py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 cursor-pointer transition";
+    }
+  }
+
+  function openUnitModal(unitId) {
+    const unit = units.find((u) => u.id === unitId);
+    if (!unit || !modal) return;
+    activeUnit = unit;
+
+    if (titleEl) titleEl.textContent = unit.name;
+    if (brandEl) brandEl.textContent = unit.brand;
+    if (badgeEl) badgeEl.textContent = `${unit.badgeTop} • ${unit.condition}`;
+    if (taglineEl) taglineEl.textContent = unit.tagline;
+    if (imgEl) imgEl.alt = unit.name;
+
+    setImageMode("studio");
+
+    if (specsBody) {
+      specsBody.innerHTML = unit.fullSpecs
+        .map(
+          (s, idx) => `
+          <tr class="${idx % 2 === 0 ? "bg-white" : "bg-neutral-50"}">
+            <td class="px-3.5 py-2.5 font-semibold text-neutral-600 w-[44%]">${s.label}</td>
+            <td class="px-3.5 py-2.5 font-bold text-neutral-950">${s.value}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    if (highlightsEl) {
+      highlightsEl.innerHTML = unit.highlights
+        .map(
+          (h) => `
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 w-4 h-4 rounded-full bg-brand-yellow text-neutral-950 flex items-center justify-center text-[10px] font-black shrink-0">✓</span>
+            <span>${h}</span>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    if (waLink) {
+      const msg = encodeURIComponent(
+        `Hi Heavy Equipment Search, I am interested in the ${unit.name} (${unit.badgeTop}). Please send pricing, current stock status, and delivery options.`
+      );
+      waLink.href = `https://wa.me/${whatsappNumber}?text=${msg}`;
+    }
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target instanceof Element ? e.target.closest("[data-open-unit]") : null;
+    if (trigger) {
+      const unitId = trigger.getAttribute("data-open-unit");
+      if (unitId) openUnitModal(unitId);
+    }
+  });
+
+  btnStudio?.addEventListener("click", () => setImageMode("studio"));
+  btnJobsite?.addEventListener("click", () => setImageMode("jobsite"));
+  closeBtn?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+</script>

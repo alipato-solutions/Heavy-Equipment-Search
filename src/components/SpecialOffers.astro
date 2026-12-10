@@ -1,0 +1,116 @@
+---
+import { EQUIPMENT_UNITS } from "../data/equipment";
+
+const offerTabs = [
+  { id: "all", label: "SPECIAL OFFERS" },
+  { id: "aerial", label: "AERIAL & CRANES" },
+  { id: "excavator", label: "EXCAVATORS" },
+  { id: "truck", label: "DUMP & HAULAGE" },
+];
+---
+
+<!-- SIGNATURE HALLAUTO BAND: Crisp White Tab Bar with Downward White Triangle Pointer into Deep Dark #141414 Jobsite Cards -->
+<section id="offers" class="bg-white">
+  <!-- White Tab Strip -->
+  <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-0">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-6 sm:gap-8" role="tablist" aria-label="Special offer tabs">
+        {offerTabs.map((tab, idx) => (
+          <button
+            type="button"
+            data-offer-tab={tab.id}
+            data-active={idx === 0 ? "true" : "false"}
+            class={`offer-tab tab-pointer pb-4 font-display font-extrabold text-xs sm:text-[13px] uppercase tracking-wider transition-colors cursor-pointer ${
+              idx === 0 ? "text-neutral-950" : "text-neutral-400 hover:text-neutral-700"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      <div class="hidden md:flex items-center gap-2 pb-4 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+        <span class="w-2 h-2 rounded-full bg-brand-yellow"></span>
+        <span>Field-Tested Machines • Click any unit for full spec sheet</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deep Charcoal #141414 Showcase Strip (HallAuto Exact Contrast Aesthetic) -->
+  <div class="bg-[#141414] py-12 sm:py-14 border-t border-white/5">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+        {EQUIPMENT_UNITS.map((unit) => (
+          <button
+            type="button"
+            data-open-unit={unit.id}
+            data-offer-category={unit.category}
+            data-extra-offer={unit.specialOffer ? "false" : "true"}
+            class={`offer-card ${unit.specialOffer ? "" : "hidden"} group text-left flex flex-col cursor-pointer focus:outline-none`}
+          >
+            <!-- Crisp 4:3 Jobsite Action Photo -->
+            <div class="relative w-full aspect-[4/3] overflow-hidden bg-neutral-900 border border-white/10 group-hover:border-brand-yellow/60 transition-colors">
+              <img
+                src={unit.jobsiteImage}
+                alt={`${unit.name} in operation`}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+              {unit.verifiedFromFb && (
+                <span class="absolute top-2.5 left-2.5 bg-black/80 backdrop-blur-xs text-brand-yellow font-display font-extrabold text-[9px] uppercase tracking-widest px-2 py-0.5">
+                  FEATURED
+                </span>
+              )}
+            </div>
+
+            <!-- Bold White Uppercase Model Title (HallAuto Style) -->
+            <h3 class="mt-4 font-display font-extrabold text-[13px] leading-snug text-white uppercase tracking-wide group-hover:text-brand-yellow transition-colors min-h-[38px]">
+              {unit.name}
+            </h3>
+
+            <!-- Bottom Metadata Row: Muted specs on left, Yellow Highlight Price/Quote on right -->
+            <div class="mt-3 pt-2.5 border-t border-white/10 flex items-end justify-between gap-2 w-full">
+              <div class="text-[11px] leading-tight text-neutral-400">
+                <div>{unit.year}</div>
+                <div class="text-neutral-500 mt-0.5">{unit.compactMeta}</div>
+              </div>
+              <span class="font-display font-black text-xs text-brand-yellow tracking-wide shrink-0 group-hover:underline">
+                {unit.priceLabel}
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const offerTabs = Array.from(document.querySelectorAll(".offer-tab"));
+  const offerCards = Array.from(document.querySelectorAll(".offer-card"));
+
+  offerTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-offer-tab") || "all";
+
+      offerTabs.forEach((t) => {
+        const active = t === tab;
+        t.setAttribute("data-active", active ? "true" : "false");
+        t.classList.toggle("text-neutral-950", active);
+        t.classList.toggle("text-neutral-400", !active);
+      });
+
+      offerCards.forEach((card) => {
+        const cat = card.getAttribute("data-offer-category") || "";
+        const isExtra = card.getAttribute("data-extra-offer") === "true";
+
+        if (target === "all") {
+          card.classList.toggle("hidden", isExtra);
+        } else if (target === "truck") {
+          card.classList.toggle("hidden", cat !== "truck" && cat !== "loader");
+        } else {
+          card.classList.toggle("hidden", cat !== target);
+        }
+      });
+    });
+  });
+</script>

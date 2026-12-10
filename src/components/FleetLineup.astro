@@ -1,0 +1,220 @@
+---
+import { BUSINESS } from "../data/business";
+import { CATEGORY_FILTERS, EQUIPMENT_UNITS } from "../data/equipment";
+---
+
+<!-- SIGNATURE VOZIM BAND: Charcoal #1F1F1F Container with Crisp White Rounded Cards, Dark Spec Pills & Yellow CTA -->
+<section id="lineup" class="bg-[#1F1F1F] py-14 sm:py-16">
+  <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Band Header Row (Exact Vozim left bold white title + right monochrome logo) -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-yellow mb-2">
+          READY STOCK &amp; DIRECT IMPORT
+        </span>
+        <h2 class="font-display font-black text-2xl sm:text-3xl lg:text-[34px] text-white uppercase tracking-tight leading-tight">
+          FULL LINEUP OF HEAVY EQUIPMENT &amp; TRUCKS
+        </h2>
+      </div>
+      <div class="hidden md:block text-right shrink-0">
+        <div class="font-display font-black text-lg tracking-wide text-white uppercase">
+          HEAVY EQUIPMENT <span class="text-brand-yellow">SEARCH</span>
+        </div>
+        <div class="text-[11px] text-neutral-400">
+          {BUSINESS.coverage}
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Equipment Search & Category Filter Bar -->
+    <div class="bg-[#292929] border border-white/10 rounded-xl p-3 sm:p-4 mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter equipment by category">
+        {CATEGORY_FILTERS.map((cat, idx) => (
+          <button
+            type="button"
+            data-category-filter={cat.id}
+            class={`category-chip px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
+              idx === 0
+                ? "bg-brand-yellow text-neutral-950 shadow-sm"
+                : "bg-[#1F1F1F] text-neutral-300 hover:text-white hover:bg-neutral-800 border border-white/5"
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative lg:w-80">
+        <svg
+          class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+        </svg>
+        <input
+          id="equipment-search-input"
+          type="search"
+          placeholder="Search HOWO, XCMG, 23m, dump..."
+          class="w-full h-10 pl-10 pr-4 rounded-lg bg-[#1A1A1A] border border-white/10 text-xs sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-brand-yellow transition"
+        />
+      </div>
+    </div>
+
+    <!-- Balanced 3x2 White Cards Grid (Vozim Style) -->
+    <div id="lineup-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {EQUIPMENT_UNITS.map((unit) => (
+        <article
+          class="equipment-card bg-white rounded-2xl p-4 flex flex-col justify-between shadow-lg hover:-translate-y-1 transition-transform duration-200"
+          data-category={unit.category}
+          data-search={`${unit.name} ${unit.brand} ${unit.categoryLabel} ${unit.badgeTop} ${unit.tagline}`.toLowerCase()}
+        >
+          <div>
+            <!-- Top Badge Row (Exact Vozim dark top-right capacity pill) -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-neutral-500">
+                {unit.condition}
+              </span>
+              <span class="bg-[#232323] text-white font-display font-bold text-[11px] px-2.5 py-1 rounded-md tracking-tight">
+                {unit.badgeTop}
+              </span>
+            </div>
+
+            <!-- Studio White-BG Vehicle Image -->
+            <button
+              type="button"
+              data-open-unit={unit.id}
+              class="w-full aspect-[16/11] flex items-center justify-center p-1 mb-3 cursor-pointer group"
+              aria-label={`View specifications for ${unit.name}`}
+            >
+              <img
+                src={unit.studioImage}
+                alt={unit.name}
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+              />
+            </button>
+
+            <!-- Bold Uppercase Model Title -->
+            <h3 class="font-display font-black text-base leading-snug text-neutral-950 uppercase tracking-tight mb-3">
+              {unit.shortTitle}
+            </h3>
+
+            <!-- Signature Vozim Spec Rows with Dark Value Pills -->
+            <div class="space-y-2 border-t border-neutral-100 pt-3">
+              {unit.quickSpecs.map((spec) => (
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="text-neutral-500 font-medium leading-tight">{spec.label}</span>
+                  <span class="bg-[#232323] text-white font-bold px-2 py-1 rounded-[5px] text-[11px] whitespace-nowrap shrink-0">
+                    {spec.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Full-Width Bright Yellow CTA Button -->
+          <button
+            type="button"
+            data-open-unit={unit.id}
+            class="mt-5 w-full bg-brand-yellow hover:bg-brand-yellow-bright active:scale-[0.99] text-neutral-950 font-display font-extrabold text-[11px] uppercase tracking-wider py-3 rounded-lg transition cursor-pointer shadow-xs"
+          >
+            Specs &amp; Quote
+          </button>
+        </article>
+      ))}
+    </div>
+
+    <!-- Empty State -->
+    <div id="lineup-empty" class="hidden text-center py-12 bg-[#262626] rounded-2xl border border-white/10">
+      <p class="font-display font-bold text-white text-base">No matching equipment found.</p>
+      <p class="text-xs text-neutral-400 mt-1">Try clearing your search or contact us directly for special-order machinery.</p>
+      <button
+        id="reset-filters-btn"
+        type="button"
+        class="mt-4 bg-brand-yellow text-neutral-950 font-display font-extrabold text-xs uppercase px-5 py-2.5 rounded-lg cursor-pointer"
+      >
+        Show All Equipment
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const chips = Array.from(document.querySelectorAll(".category-chip"));
+  const cards = Array.from(document.querySelectorAll(".equipment-card"));
+  const searchInput = document.getElementById("equipment-search-input");
+  const emptyState = document.getElementById("lineup-empty");
+  const resetBtn = document.getElementById("reset-filters-btn");
+
+  let activeCategory = "all";
+
+  function applyFilters() {
+    const query = (searchInput && "value" in searchInput ? String(searchInput.value) : "").trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const cat = card.getAttribute("data-category") || "";
+      const haystack = card.getAttribute("data-search") || "";
+      const matchesCat = activeCategory === "all" || cat === activeCategory;
+      const matchesQuery = !query || haystack.includes(query);
+
+      if (matchesCat && matchesQuery) {
+        card.classList.remove("hidden");
+        visibleCount++;
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+
+    if (emptyState) {
+      emptyState.classList.toggle("hidden", visibleCount > 0);
+    }
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeCategory = chip.getAttribute("data-category-filter") || "all";
+      chips.forEach((c) => {
+        const isActive = c === chip;
+        c.classList.toggle("bg-brand-yellow", isActive);
+        c.classList.toggle("text-neutral-950", isActive);
+        c.classList.toggle("shadow-sm", isActive);
+        c.classList.toggle("bg-[#1F1F1F]", !isActive);
+        c.classList.toggle("text-neutral-300", !isActive);
+      });
+      applyFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilters);
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      activeCategory = "all";
+      if (searchInput && "value" in searchInput) searchInput.value = "";
+      chips.forEach((c, idx) => {
+        const isActive = idx === 0;
+        c.classList.toggle("bg-brand-yellow", isActive);
+        c.classList.toggle("text-neutral-950", isActive);
+        c.classList.toggle("bg-[#1F1F1F]", !isActive);
+        c.classList.toggle("text-neutral-300", !isActive);
+      });
+      applyFilters();
+    });
+  }
+
+  // Support clicking footer catalog links to jump and filter directly
+  window.addEventListener("hes:filter-category", (e) => {
+    const customEvent = e;
+    const cat = customEvent.detail;
+    const targetChip = chips.find((c) => c.getAttribute("data-category-filter") === cat);
+    if (targetChip) targetChip.click();
+  });
+</script>

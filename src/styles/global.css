@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-yellow: #f4c430;
+  --color-brand-yellow-bright: #f8ce46;
+  --color-brand-yellow-dark: #d9a816;
+  --color-brand-charcoal: #1f1f1f;
+  --color-brand-dark: #151515;
+  --color-brand-black: #0b0b0b;
+  --color-brand-muted: #6b7280;
+
+  --font-display: "Montserrat", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Studio product cutouts on white cards/hero blend seamlessly */
+.studio-cutout {
+  mix-blend-mode: multiply;
+}
+
+/* HallAuto-style crisp white downward pointer under active tab */
+.tab-pointer {
+  position: relative;
+}
+.tab-pointer[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 10px solid #ffffff;
+  z-index: 20;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f4c430;
+}

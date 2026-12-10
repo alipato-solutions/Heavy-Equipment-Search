@@ -1,0 +1,111 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<!-- SIGNATURE HALLAUTO PURE BLACK FOOTER (#0B0B0B) -->
+<footer class="bg-[#0B0B0B] text-neutral-400 py-14 border-t border-white/10">
+  <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+      <!-- Column 1: INFORMATION -->
+      <div class="md:col-span-3">
+        <h3 class="font-display font-extrabold text-xs uppercase tracking-widest text-white mb-4">
+          Information
+        </h3>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="#top" class="hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">Home</a></li>
+          <li><a href="#lineup" class="hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">Full Equipment Lineup</a></li>
+          <li><a href="#offers" class="hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">Special Offers</a></li>
+          <li><a href="#industries" class="hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">Industries Served</a></li>
+          <li><a href="#how-to-buy" class="hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">How to Order &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: EQUIPMENT CATALOG (2 sub-columns like HallAuto) -->
+      <div class="md:col-span-5">
+        <h3 class="font-display font-extrabold text-xs uppercase tracking-widest text-white mb-4">
+          Equipment Catalog
+        </h3>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-xs">
+          <a href="#lineup" data-footer-cat="aerial" class="footer-cat-link hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">
+            HOWO GK25 23m Manlift
+          </a>
+          <a href="#lineup" data-footer-cat="excavator" class="footer-cat-link hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">
+            XCMG XE200GA Excavator
+          </a>
+          <a href="#lineup" data-footer-cat="aerial" class="footer-cat-link hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">
+            10-Ton Boom Crane Trucks
+          </a>
+          <a href="#lineup" data-footer-cat="truck" class="footer-cat-link hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">
+            SHACMAN X3000 Dump Trucks
+          </a>
+          <a href="#lineup" data-footer-cat="truck" class="footer-cat-link hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">
+            SHACMAN 6x4 Tractor Heads
+          </a>
+          <a href="#lineup" data-footer-cat="loader" class="footer-cat-link hover:text-brand-yellow underline underline-offset-4 decoration-neutral-700 hover:decoration-brand-yellow transition">
+            XCMG Wheel Loaders
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 3: SALES OFFICE -->
+      <div class="md:col-span-4">
+        <h3 class="font-display font-extrabold text-xs uppercase tracking-widest text-white mb-4">
+          Sales Desk &amp; Coverage
+        </h3>
+        <div class="space-y-2 text-xs leading-relaxed">
+          <p class="text-neutral-300 font-semibold">{BUSINESS.name}</p>
+          <p>{BUSINESS.coverageFull}</p>
+          <p>
+            Sales Contact: <span class="text-neutral-200">{BUSINESS.contactPerson}</span>
+          </p>
+          <p>
+            Tel / WhatsApp:{" "}
+            <a href={`tel:${BUSINESS.phoneRaw}`} class="text-brand-yellow font-bold hover:underline">
+              {BUSINESS.phoneDisplay}
+            </a>
+          </p>
+          <p>
+            Email:{" "}
+            <a href={`mailto:${BUSINESS.email}`} class="text-neutral-200 hover:text-brand-yellow transition">
+              {BUSINESS.email}
+            </a>
+          </p>
+          <div class="pt-3 flex items-center gap-4">
+            <a
+              href={BUSINESS.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-bold uppercase tracking-wider text-white hover:text-brand-yellow transition"
+            >
+              Facebook Page ↗
+            </a>
+            <a
+              href={BUSINESS.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-bold uppercase tracking-wider text-white hover:text-brand-yellow transition"
+            >
+              Messenger ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-neutral-500">
+      <p>© {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.</p>
+      <p>Specifications and availability subject to confirmation upon formal quotation.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".footer-cat-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      const cat = link.getAttribute("data-footer-cat");
+      if (cat) {
+        window.dispatchEvent(new CustomEvent("hes:filter-category", { detail: cat }));
+      }
+    });
+  });
+</script>

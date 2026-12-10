@@ -1,0 +1,170 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80">
+  <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[76px] gap-4">
+      <!-- Brand Logo (HallAuto + Vozim Geometric Industrial Mark) -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-lg bg-[#1A1A1A] overflow-hidden shadow-sm">
+          <!-- Geometric Industrial H-Mark inspired by HallAuto -->
+          <svg viewBox="0 0 40 40" class="w-8 h-8" fill="none" aria-hidden="true">
+            <path d="M7 7H14.5V17H25.5V7H33V33H25.5V23.5H14.5V33H7V7Z" fill="#F4C430" />
+            <path d="M25.5 7H33V17.5L25.5 23.5V7Z" fill="#FFFFFF" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-black text-base sm:text-[17px] tracking-tight text-neutral-950 uppercase">
+            HEAVY EQUIPMENT <span class="text-brand-yellow-dark">SEARCH</span>
+          </div>
+          <div class="text-[11px] font-medium text-neutral-500 tracking-wide">
+            {BUSINESS.coverage}
+          </div>
+        </div>
+      </a>
+
+      <!-- Center Navigation with HallAuto top-edge yellow indicator + Vozim pill active state -->
+      <nav class="hidden lg:flex items-center gap-0.5 h-full shrink-0" aria-label="Main navigation">
+        <a
+          href="#top"
+          class="relative h-full flex items-center px-2.5 text-[11px] font-bold uppercase tracking-wider text-neutral-950 whitespace-nowrap"
+        >
+          <span class="absolute top-0 left-2 right-2 h-[4px] bg-brand-yellow rounded-b-sm"></span>
+          <span class="bg-neutral-100 px-3 py-1.5 rounded-full">Home</span>
+        </a>
+        <a
+          href="#lineup"
+          class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 transition-colors whitespace-nowrap"
+        >
+          Fleet Lineup
+        </a>
+        <a
+          href="#offers"
+          class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 transition-colors whitespace-nowrap"
+        >
+          Special Offers
+        </a>
+        <a
+          href="#industries"
+          class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 transition-colors whitespace-nowrap"
+        >
+          Industries
+        </a>
+        <a
+          href="#how-to-buy"
+          class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 transition-colors whitespace-nowrap"
+        >
+          How to Buy
+        </a>
+        <a
+          href="#contact"
+          class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-600 hover:text-neutral-950 transition-colors whitespace-nowrap"
+        >
+          Contact
+        </a>
+      </nav>
+
+      <!-- Right Contact Cluster (Vozim signature Messenger/WhatsApp + Bold Phone + Yellow Online pill) -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5">
+          <a
+            href={BUSINESS.messengerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Message on Facebook Messenger"
+            title="Message on Facebook Messenger"
+            class="w-9 h-9 rounded-lg bg-[#0084FF] hover:bg-[#0073E6] text-white flex items-center justify-center transition-transform hover:-translate-y-0.5 shadow-sm"
+          >
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.454 5.504 3.727 7.197V22l3.405-1.869c.908.252 1.872.386 2.868.386 5.523 0 10-4.145 10-9.259C22 6.145 17.523 2 12 2zm1.007 12.463l-2.548-2.717-4.97 2.717 5.468-5.804 2.61 2.717 4.908-2.717-5.468 5.804z" />
+            </svg>
+          </a>
+          <a
+            href={BUSINESS.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="Chat on WhatsApp"
+            class="w-9 h-9 rounded-lg bg-[#25D366] hover:bg-[#1FB858] text-white flex items-center justify-center transition-transform hover:-translate-y-0.5 shadow-sm"
+          >
+            <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2C6.502 2 2 6.494 2 12.017c0 1.766.463 3.49 1.342 5.008L2 22l5.106-1.338a10.02 10.02 0 0 0 4.925 1.292h.004c5.528 0 10.03-4.494 10.03-10.017A9.97 9.97 0 0 0 19.12 4.86 9.98 9.98 0 0 0 12.031 2zm5.825 14.287c-.246.693-1.44 1.326-1.995 1.409-.513.077-1.178.109-1.901-.12-.44-.14-1.004-.327-1.727-.64-3.038-1.312-5.023-4.38-5.175-4.582-.152-.202-1.236-1.644-1.236-3.136 0-1.491.781-2.225 1.059-2.529.277-.303.605-.379.807-.379.202 0 .403.002.58.01.186.009.436-.07.682.52.252.606.857 2.099.933 2.251.076.152.126.329.025.531-.101.202-.151.329-.303.505-.151.177-.319.396-.455.531-.151.152-.309.317-.133.621.177.303.786 1.296 1.688 2.1 1.159 1.033 2.137 1.353 2.44 1.505.303.151.48.126.657-.076.177-.202.757-.884.959-1.187.202-.303.404-.253.681-.152.278.101 1.766.833 2.069.985.303.152.505.227.58.354.076.126.076.733-.17 1.426z" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="text-right hidden md:block">
+          <a
+            href={`tel:${BUSINESS.phoneRaw}`}
+            class="block font-display font-extrabold text-[17px] tracking-tight text-neutral-950 hover:text-brand-yellow-dark transition-colors leading-none"
+          >
+            {BUSINESS.phoneDisplay}
+          </a>
+          <div class="flex items-center justify-end gap-1.5 mt-1">
+            <span class="inline-flex items-center gap-1 bg-brand-yellow text-neutral-950 text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded">
+              <span class="w-1.5 h-1.5 rounded-full bg-neutral-950 animate-pulse"></span>
+              online
+            </span>
+            <span class="text-[10px] font-medium text-neutral-500">
+              {BUSINESS.hours}
+            </span>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-neutral-200 text-neutral-800 hover:bg-neutral-50"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Nav -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+    <a href="#top" class="block px-3 py-2 rounded-lg text-sm font-bold uppercase text-neutral-950 bg-neutral-100">Home</a>
+    <a href="#lineup" class="block px-3 py-2 rounded-lg text-sm font-semibold uppercase text-neutral-700 hover:bg-neutral-50">Fleet Lineup</a>
+    <a href="#offers" class="block px-3 py-2 rounded-lg text-sm font-semibold uppercase text-neutral-700 hover:bg-neutral-50">Special Offers</a>
+    <a href="#industries" class="block px-3 py-2 rounded-lg text-sm font-semibold uppercase text-neutral-700 hover:bg-neutral-50">Industries</a>
+    <a href="#how-to-buy" class="block px-3 py-2 rounded-lg text-sm font-semibold uppercase text-neutral-700 hover:bg-neutral-50">How to Buy</a>
+    <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-semibold uppercase text-neutral-700 hover:bg-neutral-50">Contact</a>
+    <div class="pt-3 mt-2 border-t border-neutral-100 flex items-center justify-between gap-2">
+      <a href={`tel:${BUSINESS.phoneRaw}`} class="font-display font-extrabold text-sm text-neutral-950">
+        {BUSINESS.phoneDisplay}
+      </a>
+      <a
+        href={BUSINESS.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-brand-yellow text-neutral-950 font-extrabold text-xs uppercase px-3.5 py-2 rounded-lg"
+      >
+        WhatsApp Quote
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  if (btn && menu) {
+    btn.addEventListener("click", () => {
+      const isHidden = menu.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isHidden));
+    });
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+</script>
